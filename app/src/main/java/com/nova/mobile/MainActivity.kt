@@ -7,6 +7,7 @@ import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.drawable.Drawable
 import android.os.Bundle
+import android.provider.Settings
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.Image
@@ -28,6 +29,7 @@ import androidx.compose.material.icons.filled.Widgets
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
@@ -136,6 +138,7 @@ private fun NovaHome(
     var showDrawer by remember { mutableStateOf(false) }
     var showSettings by remember { mutableStateOf(false) }
     var now by remember { mutableStateOf(LocalDateTime.now()) }
+    val context = LocalContext.current
     LaunchedEffect(Unit) {
         while (true) {
             now = LocalDateTime.now()
@@ -211,6 +214,23 @@ private fun NovaHome(
             TextButton(onClick = { showDrawer = !showDrawer; query = "" }) {
                 Text(if (showDrawer) "Início" else "Ver todas")
             }
+        }
+        Row(
+            Modifier.fillMaxWidth().padding(horizontal = 18.dp).padding(bottom = 10.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            AssistChip(
+                onClick = { openSystemPanel(context, Settings.Panel.ACTION_WIFI, Settings.ACTION_WIFI_SETTINGS) },
+                label = { Text("Wi-Fi") }
+            )
+            AssistChip(
+                onClick = { openSystemPanel(context, Settings.Panel.ACTION_BLUETOOTH, Settings.ACTION_BLUETOOTH_SETTINGS) },
+                label = { Text("Bluetooth") }
+            )
+            AssistChip(
+                onClick = { openSystemPanel(context, Settings.Panel.ACTION_INTERNET_CONNECTIVITY, Settings.ACTION_WIRELESS_SETTINGS) },
+                label = { Text("Internet") }
+            )
         }
         if (displayed.isEmpty()) {
             Box(Modifier.fillMaxWidth().weight(1f), contentAlignment = Alignment.Center) {
@@ -377,6 +397,20 @@ private fun NovaSystemSettings(
     }
 }
 
+
+
+private fun openSystemPanel(context: Context, panelAction: String, fallbackAction: String) {
+    val panelIntent = Intent(panelAction)
+    try {
+        context.startActivity(panelIntent)
+    } catch (_: Exception) {
+        try {
+            context.startActivity(Intent(fallbackAction))
+        } catch (_: Exception) {
+            // The Android build or device may not expose this settings destination.
+        }
+    }
+}
 
 private data class UpdateCheckResult(val version: String, val versionCode: Int)
 
