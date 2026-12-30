@@ -3,17 +3,17 @@
   "product": "NOVA MOBILE",
   "platform": "android",
   "stable": {
-    "version": "1.0.2",
-    "versionCode": 3,
+    "version": "1.0.3",
+    "versionCode": 4,
     "minimumSdk": 29,
     "mandatory": false,
-    "releaseNotes": "NOVA Experience: personalização local, widgets do launcher e NOVA AI local."
+    "releaseNotes": "NOVA Experience: 20 preferências de idioma, personalização local e assistente NOVA AI local."
   },
   "beta": {
-    "version": "1.0.2-beta.1",
-    "versionCode": 3,
+    "version": "1.0.3-beta.1",
+    "versionCode": 4,
     "minimumSdk": 29,
     "mandatory": false,
-    "releaseNotes": "Build 003: personalização e assistente local. Funcionalidades ainda em validação."
+    "releaseNotes": "Build 004: expansão das preferências de idioma para 20 opções. Tradução integral em desenvolvimento."
   }
 }
