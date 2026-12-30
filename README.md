@@ -16,6 +16,13 @@ NOVA MOBILE OS is an Android-based mobile experience, beginning with the NOVA La
 - Preferências de personalização aplicadas ao ecrã inicial sem recolha de dados pessoais.
 - Versão Android actualizada para 1.0.3 (versionCode 4).
 
+## Build 004 — conectividade até 5G
+- Permissão Android ACCESS_NETWORK_STATE e leitura do transporte de rede activo através de ConnectivityManager.
+- Ecrã Internet / 5G com estado de ligação validada, tipo de transporte e indicação de rede potencialmente medida.
+- Compatibilidade com Wi-Fi, Ethernet e redes móveis disponibilizadas pelo Android; o NOVA não limita a geração móvel.
+- Guia explica que o 5G depende de equipamento, SIM/eSIM, tarifário, cobertura e configuração da operadora.
+- Não se promete nem força 5G: o sistema usa a ligação escolhida e disponibilizada pelo Android.
+
 ## Build 004 — configuração inicial e guia do utilizador
 - Assistente de primeira configuração apresentado no primeiro arranque, com quatro etapas: boas-vindas, idioma, personalização e segurança/privacidade.
 - Preferências de idioma, cor e fundo guardadas localmente.
