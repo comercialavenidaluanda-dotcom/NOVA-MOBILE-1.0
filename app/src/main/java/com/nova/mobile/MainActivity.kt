@@ -350,6 +350,7 @@ private fun NovaHome(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text("NOVA MOBILE OS", color = NovaBlue, fontWeight = FontWeight.Bold, fontSize = 12.sp)
+            TextButton(onClick = { showGuide = true }) { Text("Guia", fontSize = 12.sp) }
             Text("Build 004", color = Color.Gray, fontSize = 12.sp)
         }
     }
