@@ -23,3 +23,14 @@
 
 ## Próxima etapa técnica
 Implementar localização Android real para os 20 idiomas, incluindo persistência/aplicação imediata, recursos de tradução por ecrã, suporte RTL para árabe e urdu, fallback linguístico e testes de configuração. Depois executar build Android e corrigir os erros reportados pelo CI.
+
+## Configuração inicial e guia do utilizador
+- Novo assistente de primeira configuração apresentado quando a preferência first_setup_completed ainda não está marcada.
+- Quatro etapas: boas-vindas, idioma preferido, personalização de cor/fundo e explicação de segurança/privacidade.
+- As preferências são guardadas localmente em SharedPreferences.
+- O guia de utilização fica acessível no ecrã inicial e descreve as principais funções e limitações reais.
+- O utilizador pode concluir sem conceder permissões sensíveis; Health Connect, notificações e integrações são opcionais e pedidas quando utilizadas.
+- A configuração inicial só é apresentada uma vez após conclusão; o guia continua acessível posteriormente.
+
+## Validação pendente
+O código foi publicado na branch main. Não existe ainda confirmação de compilação CI/APK para estes commits. É necessário executar o workflow Android e corrigir eventuais erros antes de distribuir.
