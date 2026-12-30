@@ -16,6 +16,12 @@ NOVA MOBILE OS is an Android-based mobile experience, beginning with the NOVA La
 - Preferências de personalização aplicadas ao ecrã inicial sem recolha de dados pessoais.
 - Versão Android actualizada para 1.0.3 (versionCode 4).
 
+## Build 004 — configuração inicial e guia do utilizador
+- Assistente de primeira configuração apresentado no primeiro arranque, com quatro etapas: boas-vindas, idioma, personalização e segurança/privacidade.
+- Preferências de idioma, cor e fundo guardadas localmente.
+- Guia de utilização acessível a partir do ecrã inicial, com instruções para launcher, atalhos, personalização, NOVA AI, NOVA LIFE, smartwatch, actualizações e privacidade.
+- A configuração não activa permissões sensíveis automaticamente; as autorizações são pedidas ao utilizar cada função.
+
 ## Build 004 — consolidação de versão e idiomas
 - Selector e persistência local de 20 preferências de idioma.
 - Identificação visual e lógica de actualização alinhadas com 1.0.3 / versionCode 4.
