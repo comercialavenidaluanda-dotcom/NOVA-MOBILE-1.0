@@ -28,7 +28,7 @@ The current deliverable is an Android launcher application, not a replacement An
 | Architecture | MainActivity.kt contains activity, state, UI, app discovery and update client in one large file | High | Split into data, domain, launcher, settings and update packages |
 | State and lifecycle | DataStore writes create unmanaged IO coroutine scopes | High | Use lifecycle-aware or application-scoped repository operations |
 | App discovery | App list is loaded once when the activity is created | Medium | Add refresh on resume and robust empty/error states |
-| UI | Main screen has fixed four-column grid and limited adaptive layout | Medium | Add responsive grid, tablet/foldable support and display scaling |
+| UI | Main screen has fixed four-column grid and limited adaptive layout; initial NOVA Quick Panel shortcuts now open Android Wi-Fi, Bluetooth and Internet settings panels with fallback intents | Medium | Add responsive grid, tablet/foldable support and display scaling |
 | Accessibility | Accessibility labels and touch-target coverage are incomplete | High | Audit TalkBack, contrast, font scaling and minimum touch targets |
 | Localisation | UI strings are hard-coded in Portuguese | Medium | Add resource-based PT-PT, EN and FR localisation |
 | Personalisation | No wallpaper, icon-size or accent-colour controls | Medium | Add safe local personalisation settings |
@@ -38,6 +38,11 @@ The current deliverable is an Android launcher application, not a replacement An
 | Testing | No unit/UI test suite was found in the inspected tree | High | Add parser, state, repository and Compose smoke tests |
 | CI | Latest run remained queued; no green build was verified | High | Confirm runner execution, run tests and lint, then inspect artifact |
 | Release | No production signing/release pipeline verified | High | Keep debug separate; protect signing credentials and verify release signatures |
+
+## Functional change applied after initial inspection
+
+- NOVA Quick Panel added to the launcher with Wi-Fi, Bluetooth and Internet settings shortcuts.
+- Shortcuts use Android settings panels with fallback settings intents where supported.
 
 ## Security change applied
 
@@ -65,6 +70,7 @@ The current deliverable is an Android launcher application, not a replacement An
 - [ ] Launcher can be selected as Home and launch installed apps.
 - [ ] Search, favourites and settings survive process restart.
 - [ ] UI is usable at large font sizes and on narrow screens.
+- [ ] Quick Panel shortcuts are tested on Android 10, 12, 14 and 15 devices/emulators.
 - [ ] Update client handles offline, invalid JSON, unsupported SDK and invalid versions.
 - [ ] Debug APK artifact is downloadable and installs on a physical Android 10+ device.
 - [ ] Release signing and distribution are kept separate from Debug.
