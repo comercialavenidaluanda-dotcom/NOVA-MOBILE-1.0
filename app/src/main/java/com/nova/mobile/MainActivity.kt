@@ -60,7 +60,7 @@ private val NovaBlue = Color(0xFF1769E0)
 private val NovaInk = Color(0xFF10213D)
 private val NovaSurface = Color(0xFFF3F7FD)
 
-private data class LaunchableApp(val label: String, val packageName: String, val icon: Drawable)
+internal data class LaunchableApp(val label: String, val packageName: String, val icon: Drawable)
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -140,6 +140,11 @@ private fun NovaHome(
     var showLife by remember { mutableStateOf(false) }
     var showPersonalization by remember { mutableStateOf(false) }
     var showAssistant by remember { mutableStateOf(false) }
+    val experiencePrefs = remember { context.getSharedPreferences("nova_experience", 0) }
+    var selectedAccent by remember { mutableStateOf(experiencePrefs.getString("accent", "#1769E0") ?: "#1769E0") }
+    var wallpaperPreset by remember { mutableStateOf(experiencePrefs.getString("wallpaper", "blue") ?: "blue") }
+    var showClockWidget by remember { mutableStateOf(experiencePrefs.getBoolean("widget_clock", true)) }
+    var showShortcutWidget by remember { mutableStateOf(experiencePrefs.getBoolean("widget_shortcuts", true)) }
     var now by remember { mutableStateOf(LocalDateTime.now()) }
     val context = LocalContext.current
     LaunchedEffect(Unit) {
@@ -160,7 +165,9 @@ private fun NovaHome(
     if (showPersonalization) {
         NovaPersonalizationScreen(
             onBack = { showPersonalization = false },
-            onAccentChange = { /* persisted by the screen; launcher refreshes on next open */ }
+            onAccentChange = { selectedAccent = it },
+            onWallpaperChange = { wallpaperPreset = it },
+            onWidgetsChange = { clock, shortcuts -> showClockWidget = clock; showShortcutWidget = shortcuts }
         )
         return
     }
@@ -187,10 +194,17 @@ private fun NovaHome(
         return
     }
 
-    Column(Modifier.fillMaxSize().background(NovaSurface)) {
+    val accentColor = Color(android.graphics.Color.parseColor(selectedAccent))
+    val wallpaperColor = when (wallpaperPreset) {
+        "midnight" -> Color(0xFFE8EDF7)
+        "ocean" -> Color(0xFFE5F4F5)
+        "light" -> Color(0xFFFFFFFF)
+        else -> NovaSurface
+    }
+    Column(Modifier.fillMaxSize().background(wallpaperColor)) {
         Column(
             Modifier.fillMaxWidth()
-                .background(NovaInk, RoundedCornerShape(bottomStart = 30.dp, bottomEnd = 30.dp))
+                .background(accentColor, RoundedCornerShape(bottomStart = 30.dp, bottomEnd = 30.dp))
                 .padding(horizontal = 22.dp, vertical = 24.dp)
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -202,10 +216,12 @@ private fun NovaHome(
                     Icon(Icons.Default.Settings, contentDescription = "Definições", tint = Color.White, modifier = Modifier.size(27.dp))
                 }
             }
-            Spacer(Modifier.height(18.dp))
-            Text(time, color = Color.White, fontSize = 38.sp, fontWeight = FontWeight.Light)
-            Text(date.replaceFirstChar { if (it.isLowerCase()) it.titlecase(Locale.getDefault()) else it.toString() },
-                color = Color(0xFFBBD2F5), fontSize = 13.sp)
+            if (showClockWidget) {
+                Spacer(Modifier.height(18.dp))
+                Text(time, color = Color.White, fontSize = 38.sp, fontWeight = FontWeight.Light)
+                Text(date.replaceFirstChar { if (it.isLowerCase()) it.titlecase(Locale.getDefault()) else it.toString() },
+                    color = Color(0xFFBBD2F5), fontSize = 13.sp)
+            }
             Spacer(Modifier.height(18.dp))
             OutlinedTextField(
                 value = query,
@@ -236,35 +252,37 @@ private fun NovaHome(
                 Text(if (showDrawer) "Início" else "Ver todas")
             }
         }
-        Row(
-            Modifier.fillMaxWidth().padding(horizontal = 18.dp).padding(bottom = 10.dp),
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
-        ) {
-            AssistChip(
-                onClick = { openSystemPanel(context, Settings.Panel.ACTION_WIFI, Settings.ACTION_WIFI_SETTINGS) },
-                label = { Text("Wi-Fi") }
-            )
-            AssistChip(
-                onClick = { openSystemPanel(context, Settings.Panel.ACTION_BLUETOOTH, Settings.ACTION_BLUETOOTH_SETTINGS) },
-                label = { Text("Bluetooth") }
-            )
-            AssistChip(
-                onClick = { openSystemPanel(context, Settings.Panel.ACTION_INTERNET_CONNECTIVITY, Settings.ACTION_WIRELESS_SETTINGS) },
-                label = { Text("Internet") }
-            )
-            AssistChip(
-                onClick = { showLife = true },
-                label = { Text("NOVA LIFE") }
-            )
-            AssistChip(
-                onClick = { showPersonalization = true },
-                label = { Text("Personalizar") }
-            )
-            AssistChip(
-                onClick = { showAssistant = true },
-                label = { Text("NOVA AI") }
-            )
-        }
+        if (showShortcutWidget) {
+            Row(
+                Modifier.fillMaxWidth().padding(horizontal = 18.dp).padding(bottom = 10.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                AssistChip(
+                    onClick = { openSystemPanel(context, Settings.Panel.ACTION_WIFI, Settings.ACTION_WIFI_SETTINGS) },
+                    label = { Text("Wi-Fi") }
+                )
+                AssistChip(
+                    onClick = { openSystemPanel(context, Settings.Panel.ACTION_BLUETOOTH, Settings.ACTION_BLUETOOTH_SETTINGS) },
+                    label = { Text("Bluetooth") }
+                )
+                AssistChip(
+                    onClick = { openSystemPanel(context, Settings.Panel.ACTION_INTERNET_CONNECTIVITY, Settings.ACTION_WIRELESS_SETTINGS) },
+                    label = { Text("Internet") }
+                )
+                AssistChip(
+                    onClick = { showLife = true },
+                    label = { Text("NOVA LIFE") }
+                )
+                AssistChip(
+                    onClick = { showPersonalization = true },
+                    label = { Text("Personalizar") }
+                )
+                AssistChip(
+                    onClick = { showAssistant = true },
+                    label = { Text("NOVA AI") }
+                )
+            }
+            }
         if (displayed.isEmpty()) {
             Box(Modifier.fillMaxWidth().weight(1f), contentAlignment = Alignment.Center) {
                 Text("Nenhuma aplicação encontrada.", color = Color.Gray)
