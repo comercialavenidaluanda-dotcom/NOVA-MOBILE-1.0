@@ -1,10 +1,13 @@
 package com.nova.mobile
 
+import android.Manifest
 import android.content.Context
+import android.os.Build
 import android.content.Intent
 import android.net.Uri
 import android.provider.Settings
 import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -72,6 +75,10 @@ internal fun NovaLifeDashboard(onBack: () -> Unit) {
     var loadingHealth by remember { mutableStateOf(false) }
     var watchStatus by remember { mutableStateOf("Ainda não verificado") }
     var watchLastEvent by remember { mutableStateOf(prefs.getString("watch_last_event", "Sem eventos do relógio") ?: "Sem eventos do relógio") }
+    var notificationStatus by remember { mutableStateOf("Alertas SOS dependem da permissão de notificações.") }
+    val notificationPermissionLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        notificationStatus = if (granted) "Alertas SOS do relógio autorizados." else "Notificações não autorizadas; os pedidos ficam apenas registados no telefone."
+    }
     val stepsPermission = remember { HealthPermission.getReadPermission(StepsRecord::class) }
     val healthPermissionLauncher = rememberLauncherForActivityResult(
         PermissionController.createRequestPermissionResultContract()
@@ -274,6 +281,12 @@ internal fun NovaLifeDashboard(onBack: () -> Unit) {
                     .addOnFailureListener { watchStatus = "Não foi possível consultar o serviço Wear OS" }
             }, modifier = Modifier.fillMaxWidth()) { Text("Verificar ligação ao relógio") }
             Text("Último evento sincronizado: $watchLastEvent", color = Color(0xFF64748B), fontSize = 11.sp)
+            if (Build.VERSION.SDK_INT >= 33) {
+                OutlinedButton(onClick = {
+                    notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+                }, modifier = Modifier.fillMaxWidth()) { Text("Autorizar alertas SOS do relógio") }
+            }
+            Text(notificationStatus, color = Color(0xFF64748B), fontSize = 11.sp)
             Text("Instala a aplicação NOVA LIFE Watch no relógio Wear OS emparelhado. O relógio pode enviar check-ins e pedidos SOS para o telefone; o SOS abre o marcador nativo e exige acção do utilizador.", color = Color(0xFF64748B), fontSize = 11.sp)
             Text("Apple Watch e relógios proprietários exigem aplicações e SDKs próprios; não são controlados directamente por esta aplicação Android.", color = Color(0xFF64748B), fontSize = 11.sp)
         }
