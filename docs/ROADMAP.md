@@ -26,7 +26,7 @@
 ## NOVA differentiators — product capability track
 - [ ] NOVA Smart Spaces with independent favourite sets
 - [ ] NOVA Adaptive Home with responsive grid, icon size and wallpaper picker
-- [ ] NOVA Quick Panel with supported Android settings shortcuts
+- [x] NOVA Quick Panel with supported Android settings shortcuts
 - [ ] NOVA Privacy Centre and local data controls
 - [ ] NOVA Accessibility options and TalkBack review
 - [ ] PT-PT, English and French resource-based localisation
