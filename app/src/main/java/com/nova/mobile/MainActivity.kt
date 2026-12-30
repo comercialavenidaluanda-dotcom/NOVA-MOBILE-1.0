@@ -44,6 +44,10 @@ import kotlinx.coroutines.flow.map
 import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
 import java.util.Locale
+import java.net.URL
+import org.json.JSONObject
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 private val Context.novaDataStore by preferencesDataStore(name = "nova_settings")
 private val FavoriteAppsKey = stringSetPreferencesKey("favorite_apps")
@@ -152,6 +156,7 @@ private fun NovaHome(
             autoUpdate = autoUpdate,
             wifiOnly = wifiOnly,
             channel = updateChannel,
+            onCheck = { UpdateManifestClient.check(updateChannel) },
             onBack = { showSettings = false },
             onChange = onSettingsChange
         )
@@ -268,10 +273,15 @@ private fun NovaSystemSettings(
     autoUpdate: Boolean,
     wifiOnly: Boolean,
     channel: String,
+    onCheck: suspend () -> UpdateCheckResult,
     onBack: () -> Unit,
     onChange: (Boolean, Boolean, String) -> Unit
 ) {
     var showInfo by remember { mutableStateOf(false) }
+    var checking by remember { mutableStateOf(false) }
+    var checkMessage by remember { mutableStateOf("Ainda não foi efectuada nenhuma verificação.") }
+    var remoteVersion by remember { mutableStateOf("") }
+    val scope = rememberCoroutineScope()
     Column(
         Modifier.fillMaxSize().background(NovaSurface).padding(20.dp)
     ) {
@@ -286,7 +296,7 @@ private fun NovaSystemSettings(
             Column(Modifier.padding(18.dp)) {
                 Text("NOVA SYSTEM UPDATE", color = NovaBlue, fontSize = 17.sp, fontWeight = FontWeight.Bold)
                 Spacer(Modifier.height(8.dp))
-                Text("Versão instalada: NOVA Launcher 1.0 • Build 002", color = NovaInk, fontSize = 13.sp)
+                Text("Versão instalada: 1.0.0 • Build 1", color = NovaInk, fontSize = 13.sp)
                 Text("Canal de actualização: $channel", color = Color.Gray, fontSize = 12.sp)
                 Spacer(Modifier.height(12.dp))
                 Text("O serviço de consulta de versões e distribuição de actualizações será ligado numa próxima etapa. Esta área já guarda as tuas preferências neste dispositivo.", color = Color(0xFF53657D), fontSize = 12.sp)
@@ -337,6 +347,31 @@ private fun NovaSystemSettings(
         }
         Spacer(Modifier.weight(1f))
         Text("NOVA MOBILE OS • Definições", color = Color.Gray, fontSize = 11.sp, modifier = Modifier.align(Alignment.CenterHorizontally))
+    }
+}
+
+
+private data class UpdateCheckResult(val version: String, val versionCode: Int)
+
+private object UpdateManifestClient {
+    private const val MANIFEST_URL = "https://raw.githubusercontent.com/comercialavenidaluanda-dotcom/NOVA-MOBILE-1.0/main/update/manifest.json"
+
+    suspend fun check(channel: String): UpdateCheckResult = withContext(Dispatchers.IO) {
+        val connection = URL(MANIFEST_URL).openConnection() as java.net.HttpURLConnection
+        try {
+            connection.requestMethod = "GET"
+            connection.connectTimeout = 10000
+            connection.readTimeout = 10000
+            connection.setRequestProperty("Accept", "application/json")
+            connection.setRequestProperty("Cache-Control", "no-cache")
+            if (connection.responseCode != 200) throw IllegalStateException("Manifest HTTP ${connection.responseCode}")
+            val body = connection.inputStream.bufferedReader().use { it.readText() }
+            val json = JSONObject(body)
+            val selected = json.getJSONObject(if (channel == "Beta") "beta" else "stable")
+            UpdateCheckResult(selected.getString("version"), selected.getInt("versionCode"))
+        } finally {
+            connection.disconnect()
+        }
     }
 }
 
