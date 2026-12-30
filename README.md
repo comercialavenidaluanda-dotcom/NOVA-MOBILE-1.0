@@ -26,3 +26,8 @@ Open the project in Android Studio and run the `app` configuration, or start **A
 - Compatible smartwatch integration, starting with Wear OS; other ecosystems require their own supported companion integrations.
 
 See [Safety, Wellbeing, SOS, Climate and Wearables architecture](docs/SAFETY-WELLBEING-SOS-CLIMATE-WEARABLES.md). These capabilities are planned and are not yet represented as fully implemented.
+
+
+## NOVA LIFE — Android 1.0
+
+NOVA LIFE já tem uma primeira implementação Android com SOS assistido, contacto de confiança guardado localmente, atalhos de segurança/privacidade, registo de bem-estar, leitura opcional de passos via Health Connect, previsão meteorológica Open-Meteo e módulo companheiro Wear OS. Ver [documentação de implementação](docs/NOVA-LIFE-IMPLEMENTATION-1.0.md). A validação de compilação e testes em dispositivos reais continua obrigatória.
