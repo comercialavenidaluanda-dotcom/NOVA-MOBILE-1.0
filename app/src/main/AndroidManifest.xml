@@ -8,8 +8,9 @@
         </intent>
     </queries>
     <application
-        android:allowBackup="true"
-        android:label="NOVA Launcher"
+        android:allowBackup="false"
+        android:usesCleartextTraffic="false"
+        android:label="NOVA MOBILE"
         android:supportsRtl="true"
         android:theme="@android:style/Theme.Material.Light.NoActionBar">
         <activity android:name=".MainActivity" android:exported="true">
