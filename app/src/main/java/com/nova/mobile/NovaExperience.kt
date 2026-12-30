@@ -99,6 +99,7 @@ internal fun NovaPersonalizationScreen(
                                 RadioButton(selected = wallpaper == value, onClick = {
                                     wallpaper = value
                                     prefs.edit().putString("wallpaper", value).apply()
+                                    onWallpaperChange(value)
                                 })
                                 Text(wallpaperLabels[value] ?: value, color = ExperienceInk)
                             }
