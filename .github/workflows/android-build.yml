@@ -27,6 +27,11 @@ jobs:
           java-version: "17"
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
+      - name: Run unit tests and Android lint
+        uses: gradle/gradle-build-action@v3
+        with:
+          gradle-version: 8.9
+          arguments: :app:testDebugUnitTest :app:lintDebug
       - name: Build debug APK
         uses: gradle/gradle-build-action@v3
         with:
