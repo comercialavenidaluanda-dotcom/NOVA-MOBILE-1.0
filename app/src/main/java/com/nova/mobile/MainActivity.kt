@@ -138,6 +138,8 @@ private fun NovaHome(
     var showDrawer by remember { mutableStateOf(false) }
     var showSettings by remember { mutableStateOf(false) }
     var showLife by remember { mutableStateOf(false) }
+    var showPersonalization by remember { mutableStateOf(false) }
+    var showAssistant by remember { mutableStateOf(false) }
     var now by remember { mutableStateOf(LocalDateTime.now()) }
     val context = LocalContext.current
     LaunchedEffect(Unit) {
@@ -154,6 +156,19 @@ private fun NovaHome(
     }
     val date = now.format(DateTimeFormatter.ofPattern("EEEE, d MMMM", Locale.getDefault()))
     val time = now.format(DateTimeFormatter.ofPattern("HH:mm"))
+
+    if (showPersonalization) {
+        NovaPersonalizationScreen(
+            onBack = { showPersonalization = false },
+            onAccentChange = { /* persisted by the screen; launcher refreshes on next open */ }
+        )
+        return
+    }
+
+    if (showAssistant) {
+        NovaAssistantScreen(onBack = { showAssistant = false }, apps = apps)
+        return
+    }
 
     if (showLife) {
         NovaLifeDashboard(onBack = { showLife = false })
@@ -241,6 +256,14 @@ private fun NovaHome(
                 onClick = { showLife = true },
                 label = { Text("NOVA LIFE") }
             )
+            AssistChip(
+                onClick = { showPersonalization = true },
+                label = { Text("Personalizar") }
+            )
+            AssistChip(
+                onClick = { showAssistant = true },
+                label = { Text("NOVA AI") }
+            )
         }
         if (displayed.isEmpty()) {
             Box(Modifier.fillMaxWidth().weight(1f), contentAlignment = Alignment.Center) {
@@ -292,7 +315,7 @@ private fun NovaHome(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text("NOVA MOBILE OS", color = NovaBlue, fontWeight = FontWeight.Bold, fontSize = 12.sp)
-            Text("Build 002", color = Color.Gray, fontSize = 12.sp)
+            Text("Build 003", color = Color.Gray, fontSize = 12.sp)
         }
     }
 }
