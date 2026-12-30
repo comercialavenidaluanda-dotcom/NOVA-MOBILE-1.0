@@ -34,3 +34,15 @@ Implementar localização Android real para os 20 idiomas, incluindo persistênc
 
 ## Validação pendente
 O código foi publicado na branch main. Não existe ainda confirmação de compilação CI/APK para estes commits. É necessário executar o workflow Android e corrigir eventuais erros antes de distribuir.
+
+## Conectividade Internet até 5G
+- Manifesto Android declara INTERNET e ACCESS_NETWORK_STATE.
+- NovaNetworkScreen consulta o transporte activo com ConnectivityManager e NetworkCapabilities, actualizando o estado periodicamente.
+- Apresenta Wi-Fi, rede móvel, Ethernet ou outra ligação, acesso validado pelo Android e indicação de rede potencialmente medida.
+- O launcher não restringe a geração da rede móvel e utiliza a conectividade disponibilizada pelo sistema Android, incluindo 5G quando suportado.
+- O guia esclarece os requisitos externos para 5G: equipamento, SIM/eSIM, tarifário, cobertura e configuração da operadora.
+- Não foi adicionada permissão READ_PHONE_STATE; a aplicação não recolhe identificadores nem informação telefónica sensível.
+- A tecnologia exacta 2G/3G/4G/5G não é inferida quando o Android não a disponibiliza através de permissões não sensíveis.
+
+## Validação
+Alterações publicadas na branch main. A compilação e testes em aparelho 5G real continuam pendentes; a compatibilidade efectiva depende do dispositivo e da operadora.
