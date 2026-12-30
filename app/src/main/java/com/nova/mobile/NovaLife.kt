@@ -41,6 +41,7 @@ import java.net.URL
 import java.time.Instant
 import java.time.ZoneId
 import java.time.ZonedDateTime
+import com.google.android.gms.wearable.Wearable
 
 private data class NovaWeather(
     val city: String,
@@ -69,6 +70,8 @@ internal fun NovaLifeDashboard(onBack: () -> Unit) {
     var healthMessage by remember { mutableStateOf("Os dados de saúde permanecem no Health Connect e só serão lidos após autorização.") }
     var stepsToday by remember { mutableStateOf<Long?>(null) }
     var loadingHealth by remember { mutableStateOf(false) }
+    var watchStatus by remember { mutableStateOf("Ainda não verificado") }
+    var watchLastEvent by remember { mutableStateOf(prefs.getString("watch_last_event", "Sem eventos do relógio") ?: "Sem eventos do relógio") }
     val stepsPermission = remember { HealthPermission.getReadPermission(StepsRecord::class) }
     val healthPermissionLauncher = rememberLauncherForActivityResult(
         PermissionController.createRequestPermissionResultContract()
@@ -261,7 +264,17 @@ internal fun NovaLifeDashboard(onBack: () -> Unit) {
             accent = Color(0xFF6554C0),
             icon = { Icon(Icons.Default.Watch, contentDescription = null, tint = Color(0xFF6554C0)) }
         ) {
-            Text("A aplicação móvel já tem Health Connect para passos autorizados. A aplicação companheira Wear OS e a sincronização Data Layer serão disponibilizadas como módulo separado.", color = Color(0xFF64748B), fontSize = 12.sp)
+            Text("Estado da ligação: $watchStatus", color = Color(0xFF10213D), fontWeight = FontWeight.SemiBold, fontSize = 13.sp)
+            OutlinedButton(onClick = {
+                Wearable.getNodeClient(context).connectedNodes
+                    .addOnSuccessListener { nodes ->
+                        watchStatus = if (nodes.isEmpty()) "Nenhum relógio Wear OS ligado" else "Ligado a \${nodes.size} dispositivo(s) Wear OS"
+                        watchLastEvent = prefs.getString("watch_last_event", "Sem eventos do relógio") ?: "Sem eventos do relógio"
+                    }
+                    .addOnFailureListener { watchStatus = "Não foi possível consultar o serviço Wear OS" }
+            }, modifier = Modifier.fillMaxWidth()) { Text("Verificar ligação ao relógio") }
+            Text("Último evento sincronizado: $watchLastEvent", color = Color(0xFF64748B), fontSize = 11.sp)
+            Text("Instala a aplicação NOVA LIFE Watch no relógio Wear OS emparelhado. O relógio pode enviar check-ins e pedidos SOS para o telefone; o SOS abre o marcador nativo e exige acção do utilizador.", color = Color(0xFF64748B), fontSize = 11.sp)
             Text("Apple Watch e relógios proprietários exigem aplicações e SDKs próprios; não são controlados directamente por esta aplicação Android.", color = Color(0xFF64748B), fontSize = 11.sp)
         }
         Spacer(Modifier.height(18.dp))
