@@ -20,6 +20,8 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.filled.StarBorder
 import androidx.compose.material.icons.filled.Widgets
@@ -45,6 +47,9 @@ import java.util.Locale
 
 private val Context.novaDataStore by preferencesDataStore(name = "nova_settings")
 private val FavoriteAppsKey = stringSetPreferencesKey("favorite_apps")
+private val AutoUpdateKey = androidx.datastore.preferences.core.booleanPreferencesKey("auto_update_checks")
+private val WifiOnlyKey = androidx.datastore.preferences.core.booleanPreferencesKey("wifi_only_updates")
+private val UpdateChannelKey = androidx.datastore.preferences.core.stringPreferencesKey("update_channel")
 private val NovaBlue = Color(0xFF1769E0)
 private val NovaInk = Color(0xFF10213D)
 private val NovaSurface = Color(0xFFF3F7FD)
@@ -58,12 +63,28 @@ class MainActivity : ComponentActivity() {
         window.navigationBarColor = android.graphics.Color.rgb(13, 39, 83)
         val apps = loadApps()
         val favorites = applicationContext.novaDataStore.data.map { it[FavoriteAppsKey] ?: emptySet() }
+        val settings = applicationContext.novaDataStore.data.map { prefs ->
+            Triple(prefs[AutoUpdateKey] ?: true, prefs[WifiOnlyKey] ?: true, prefs[UpdateChannelKey] ?: "Stable")
+        }
         setContent {
             val savedFavorites by favorites.collectAsState(initial = emptySet())
+            val savedSettings by settings.collectAsState(initial = Triple(true, true, "Stable"))
             MaterialTheme(colorScheme = lightColorScheme(primary = NovaBlue, background = NovaSurface, surface = Color.White)) {
                 NovaHome(
                     apps = apps,
                     favorites = savedFavorites,
+                    autoUpdate = savedSettings.first,
+                    wifiOnly = savedSettings.second,
+                    updateChannel = savedSettings.third,
+                    onSettingsChange = { auto, wifi, channel ->
+                        kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.Dispatchers.IO).launch {
+                            applicationContext.novaDataStore.edit { prefs ->
+                                prefs[AutoUpdateKey] = auto
+                                prefs[WifiOnlyKey] = wifi
+                                prefs[UpdateChannelKey] = channel
+                            }
+                        }
+                    },
                     onLaunch = ::launchApp,
                     onToggleFavorite = { packageName ->
                         kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.Dispatchers.IO).launch {
@@ -100,11 +121,16 @@ class MainActivity : ComponentActivity() {
 private fun NovaHome(
     apps: List<LaunchableApp>,
     favorites: Set<String>,
+    autoUpdate: Boolean,
+    wifiOnly: Boolean,
+    updateChannel: String,
+    onSettingsChange: (Boolean, Boolean, String) -> Unit,
     onLaunch: (String) -> Unit,
     onToggleFavorite: (String) -> Unit
 ) {
     var query by remember { mutableStateOf("") }
     var showDrawer by remember { mutableStateOf(false) }
+    var showSettings by remember { mutableStateOf(false) }
     var now by remember { mutableStateOf(LocalDateTime.now()) }
     LaunchedEffect(Unit) {
         while (true) {
@@ -121,6 +147,17 @@ private fun NovaHome(
     val date = now.format(DateTimeFormatter.ofPattern("EEEE, d MMMM", Locale.getDefault()))
     val time = now.format(DateTimeFormatter.ofPattern("HH:mm"))
 
+    if (showSettings) {
+        NovaSystemSettings(
+            autoUpdate = autoUpdate,
+            wifiOnly = wifiOnly,
+            channel = updateChannel,
+            onBack = { showSettings = false },
+            onChange = onSettingsChange
+        )
+        return
+    }
+
     Column(Modifier.fillMaxSize().background(NovaSurface)) {
         Column(
             Modifier.fillMaxWidth()
@@ -132,7 +169,9 @@ private fun NovaHome(
                     Text("NOVA", color = Color.White, fontSize = 29.sp, fontWeight = FontWeight.Bold)
                     Text("A tua experiência começa aqui.", color = Color(0xFFBBD2F5), fontSize = 13.sp)
                 }
-                Icon(Icons.Default.Widgets, contentDescription = "NOVA", tint = Color.White, modifier = Modifier.size(30.dp))
+                IconButton(onClick = { showSettings = true }) {
+                    Icon(Icons.Default.Settings, contentDescription = "Definições", tint = Color.White, modifier = Modifier.size(27.dp))
+                }
             }
             Spacer(Modifier.height(18.dp))
             Text(time, color = Color.White, fontSize = 38.sp, fontWeight = FontWeight.Light)
@@ -220,6 +259,84 @@ private fun NovaHome(
             Text("NOVA MOBILE OS", color = NovaBlue, fontWeight = FontWeight.Bold, fontSize = 12.sp)
             Text("Build 002", color = Color.Gray, fontSize = 12.sp)
         }
+    }
+}
+
+
+@Composable
+private fun NovaSystemSettings(
+    autoUpdate: Boolean,
+    wifiOnly: Boolean,
+    channel: String,
+    onBack: () -> Unit,
+    onChange: (Boolean, Boolean, String) -> Unit
+) {
+    var showInfo by remember { mutableStateOf(false) }
+    Column(
+        Modifier.fillMaxSize().background(NovaSurface).padding(20.dp)
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            IconButton(onClick = onBack) {
+                Icon(Icons.Default.ArrowBack, contentDescription = "Voltar", tint = NovaInk)
+            }
+            Text("Definições do sistema", color = NovaInk, fontSize = 21.sp, fontWeight = FontWeight.Bold)
+        }
+        Spacer(Modifier.height(18.dp))
+        Card(Modifier.fillMaxWidth(), shape = RoundedCornerShape(22.dp), colors = CardDefaults.cardColors(containerColor = Color.White)) {
+            Column(Modifier.padding(18.dp)) {
+                Text("NOVA SYSTEM UPDATE", color = NovaBlue, fontSize = 17.sp, fontWeight = FontWeight.Bold)
+                Spacer(Modifier.height(8.dp))
+                Text("Versão instalada: NOVA Launcher 1.0 • Build 002", color = NovaInk, fontSize = 13.sp)
+                Text("Canal de actualização: $channel", color = Color.Gray, fontSize = 12.sp)
+                Spacer(Modifier.height(12.dp))
+                Text("O serviço de consulta de versões e distribuição de actualizações será ligado numa próxima etapa. Esta área já guarda as tuas preferências neste dispositivo.", color = Color(0xFF53657D), fontSize = 12.sp)
+                Spacer(Modifier.height(12.dp))
+                OutlinedButton(onClick = { showInfo = !showInfo }, modifier = Modifier.fillMaxWidth()) {
+                    Text(if (showInfo) "Ocultar informação" else "Como funcionam as actualizações")
+                }
+                if (showInfo) {
+                    Spacer(Modifier.height(8.dp))
+                    Text("As actualizações Android serão distribuídas por Google Play ou por instalador Android autorizado. A instalação silenciosa não é permitida numa aplicação comum. As actualizações iOS serão geridas pela App Store.", color = Color(0xFF53657D), fontSize = 12.sp)
+                }
+            }
+        }
+        Spacer(Modifier.height(16.dp))
+        Card(Modifier.fillMaxWidth(), shape = RoundedCornerShape(22.dp), colors = CardDefaults.cardColors(containerColor = Color.White)) {
+            Column(Modifier.padding(18.dp)) {
+                Text("Preferências", color = NovaInk, fontSize = 16.sp, fontWeight = FontWeight.Bold)
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f).padding(vertical = 10.dp)) {
+                        Text("Procurar actualizações automaticamente", color = NovaInk, fontSize = 13.sp)
+                        Text("Consultar quando o serviço estiver disponível", color = Color.Gray, fontSize = 11.sp)
+                    }
+                    Switch(checked = autoUpdate, onCheckedChange = { onChange(it, wifiOnly, channel) })
+                }
+                HorizontalDivider()
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f).padding(vertical = 10.dp)) {
+                        Text("Apenas por Wi-Fi", color = NovaInk, fontSize = 13.sp)
+                        Text("Preferir redes Wi-Fi para transferências", color = Color.Gray, fontSize = 11.sp)
+                    }
+                    Switch(checked = wifiOnly, onCheckedChange = { onChange(autoUpdate, it, channel) })
+                }
+                HorizontalDivider()
+                Text("Canal de versões", color = NovaInk, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(top = 14.dp, bottom = 6.dp))
+                listOf("Stable", "Beta").forEach { option ->
+                    Row(
+                        Modifier.fillMaxWidth().clickable { onChange(autoUpdate, wifiOnly, option) }.padding(vertical = 7.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        RadioButton(selected = channel == option, onClick = { onChange(autoUpdate, wifiOnly, option) })
+                        Column {
+                            Text(if (option == "Stable") "Estável" else "Beta", color = NovaInk, fontSize = 13.sp)
+                            Text(if (option == "Stable") "Versões recomendadas" else "Versões de teste, com possíveis instabilidades", color = Color.Gray, fontSize = 11.sp)
+                        }
+                    }
+                }
+            }
+        }
+        Spacer(Modifier.weight(1f))
+        Text("NOVA MOBILE OS • Definições", color = Color.Gray, fontSize = 11.sp, modifier = Modifier.align(Alignment.CenterHorizontally))
     }
 }
 
