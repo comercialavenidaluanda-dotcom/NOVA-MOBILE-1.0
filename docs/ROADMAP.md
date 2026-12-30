@@ -8,6 +8,13 @@
 - [x] Android 10+ baseline
 - [x] GitHub Actions APK build workflow
 
+## Pre-APK audit and quality gate
+- [x] Technical audit report and release acceptance gates
+- [x] Android backup and cleartext transport hardening
+- [ ] Refactor MainActivity into feature packages and repositories
+- [ ] Add unit tests, Compose smoke tests and Android lint to CI
+- [ ] Verify GitHub Actions build and debug artifact
+
 ## 1.1 — Personalisation (Build 002)
 - [x] Live home-screen clock and date
 - [x] Favourite applications with persistent DataStore storage
@@ -15,6 +22,14 @@
 - [ ] Wallpapers and colour options
 - [ ] User-selectable Portuguese, English and French
 - [ ] Physical-device testing and accessibility review
+
+## NOVA differentiators — product capability track
+- [ ] NOVA Smart Spaces with independent favourite sets
+- [ ] NOVA Adaptive Home with responsive grid, icon size and wallpaper picker
+- [ ] NOVA Quick Panel with supported Android settings shortcuts
+- [ ] NOVA Privacy Centre and local data controls
+- [ ] NOVA Accessibility options and TalkBack review
+- [ ] PT-PT, English and French resource-based localisation
 
 ## 1.2 — NOVA Smart Experience
 - [ ] NOVA Search improvements
