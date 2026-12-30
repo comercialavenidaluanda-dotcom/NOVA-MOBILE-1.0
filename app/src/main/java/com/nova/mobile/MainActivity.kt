@@ -140,10 +140,11 @@ private fun NovaHome(
     var showLife by remember { mutableStateOf(false) }
     var showPersonalization by remember { mutableStateOf(false) }
     val context = LocalContext.current
+    val experiencePrefs = remember { context.getSharedPreferences("nova_experience", 0) }
     var showAssistant by remember { mutableStateOf(false) }
     var showGuide by remember { mutableStateOf(false) }
+    var showNetwork by remember { mutableStateOf(false) }
     var showFirstSetup by remember { mutableStateOf(!experiencePrefs.getBoolean("first_setup_completed", false)) }
-    val experiencePrefs = remember { context.getSharedPreferences("nova_experience", 0) }
     var selectedAccent by remember { mutableStateOf(experiencePrefs.getString("accent", "#1769E0") ?: "#1769E0") }
     var wallpaperPreset by remember { mutableStateOf(experiencePrefs.getString("wallpaper", "blue") ?: "blue") }
     var showClockWidget by remember { mutableStateOf(experiencePrefs.getBoolean("widget_clock", true)) }
@@ -176,6 +177,11 @@ private fun NovaHome(
 
     if (showGuide) {
         NovaUserGuideScreen(onBack = { showGuide = false })
+        return
+    }
+
+    if (showNetwork) {
+        NovaNetworkScreen(onBack = { showNetwork = false })
         return
     }
 
@@ -297,6 +303,10 @@ private fun NovaHome(
                 AssistChip(
                     onClick = { showAssistant = true },
                     label = { Text("NOVA AI") }
+                )
+                AssistChip(
+                    onClick = { showNetwork = true },
+                    label = { Text("Internet / 5G") }
                 )
             }
             }
