@@ -137,6 +137,7 @@ private fun NovaHome(
     var query by remember { mutableStateOf("") }
     var showDrawer by remember { mutableStateOf(false) }
     var showSettings by remember { mutableStateOf(false) }
+    var showLife by remember { mutableStateOf(false) }
     var now by remember { mutableStateOf(LocalDateTime.now()) }
     val context = LocalContext.current
     LaunchedEffect(Unit) {
@@ -153,6 +154,11 @@ private fun NovaHome(
     }
     val date = now.format(DateTimeFormatter.ofPattern("EEEE, d MMMM", Locale.getDefault()))
     val time = now.format(DateTimeFormatter.ofPattern("HH:mm"))
+
+    if (showLife) {
+        NovaLifeDashboard(onBack = { showLife = false })
+        return
+    }
 
     if (showSettings) {
         NovaSystemSettings(
@@ -230,6 +236,10 @@ private fun NovaHome(
             AssistChip(
                 onClick = { openSystemPanel(context, Settings.Panel.ACTION_INTERNET_CONNECTIVITY, Settings.ACTION_WIRELESS_SETTINGS) },
                 label = { Text("Internet") }
+            )
+            AssistChip(
+                onClick = { showLife = true },
+                label = { Text("NOVA LIFE") }
             )
         }
         if (displayed.isEmpty()) {
