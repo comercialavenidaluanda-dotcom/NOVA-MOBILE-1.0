@@ -6,4 +6,4 @@ dependencyResolutionManagement {
     repositories { google(); mavenCentral() }
 }
 rootProject.name = "NOVA-MOBILE-OS"
-include(":app")
+include(":app", ":wear")
