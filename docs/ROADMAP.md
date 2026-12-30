@@ -22,5 +22,18 @@
 - [ ] Weather and calendar widget integrations
 - [ ] Performance and battery optimisation
 
+## NOVA DEVICE CONTROL — Financing and fleet management
+- [x] Architecture and platform capability boundaries documented
+- [ ] Creditor/store roles and tenant isolation
+- [ ] Customer consent and signed-contract registry
+- [ ] Device inventory with protected IMEI/serial fields
+- [ ] Instalment schedule, payment ledger and receipts
+- [ ] Notices, grace period and dispute workflow
+- [ ] Auditable manager restriction request and approval workflow
+- [ ] Android Enterprise / EMM integration pilot
+- [ ] Apple Business / MDM capability assessment and pilot
+- [ ] Angola and international SIM/eSIM compatibility catalogue
+- [ ] Legal, privacy and security review before production enforcement
+
 ## Future platform work
 A complete operating system or custom Android firmware is a separate phase requiring platform source, device-specific builds, signing, hardware validation and security review. NOVA Launcher remains an Android application running on Android.
