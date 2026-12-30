@@ -141,6 +141,8 @@ private fun NovaHome(
     var showPersonalization by remember { mutableStateOf(false) }
     val context = LocalContext.current
     var showAssistant by remember { mutableStateOf(false) }
+    var showGuide by remember { mutableStateOf(false) }
+    var showFirstSetup by remember { mutableStateOf(!experiencePrefs.getBoolean("first_setup_completed", false)) }
     val experiencePrefs = remember { context.getSharedPreferences("nova_experience", 0) }
     var selectedAccent by remember { mutableStateOf(experiencePrefs.getString("accent", "#1769E0") ?: "#1769E0") }
     var wallpaperPreset by remember { mutableStateOf(experiencePrefs.getString("wallpaper", "blue") ?: "blue") }
@@ -161,6 +163,21 @@ private fun NovaHome(
     }
     val date = now.format(DateTimeFormatter.ofPattern("EEEE, d MMMM", Locale.getDefault()))
     val time = now.format(DateTimeFormatter.ofPattern("HH:mm"))
+
+    if (showFirstSetup) {
+        NovaFirstSetupScreen(
+            onComplete = {
+                experiencePrefs.edit().putBoolean("first_setup_completed", true).apply()
+                showFirstSetup = false
+            }
+        )
+        return
+    }
+
+    if (showGuide) {
+        NovaUserGuideScreen(onBack = { showGuide = false })
+        return
+    }
 
     if (showPersonalization) {
         NovaPersonalizationScreen(
