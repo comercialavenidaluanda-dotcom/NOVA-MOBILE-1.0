@@ -7,7 +7,7 @@ android {
     namespace = "com.nova.mobile.wear"
     compileSdk = 36
     defaultConfig {
-        applicationId = "com.nova.mobile.wear"
+        applicationId = "com.nova.mobile"
         minSdk = 30
         targetSdk = 35
         versionCode = 1
