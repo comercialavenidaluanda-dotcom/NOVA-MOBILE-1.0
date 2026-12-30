@@ -384,7 +384,7 @@ private fun NovaSystemSettings(
                             try {
                                 val result = onCheck()
                                 remoteVersion = result.version
-                                checkMessage = if (result.versionCode > 1) "Existe uma versão mais recente. A distribuição do pacote será activada após a configuração da assinatura." else "O NOVA Launcher está actualizado."
+                                checkMessage = if (result.versionCode > 3) "Existe uma versão mais recente. A distribuição do pacote será activada após a configuração da assinatura." else "O NOVA Launcher está actualizado."
                             } catch (error: Exception) {
                                 checkMessage = "Não foi possível consultar o servidor. Verifica a ligação à Internet e tenta novamente."
                             } finally {
