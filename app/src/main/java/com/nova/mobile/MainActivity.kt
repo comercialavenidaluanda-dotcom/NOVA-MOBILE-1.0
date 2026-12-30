@@ -367,7 +367,7 @@ private fun NovaSystemSettings(
             Column(Modifier.padding(18.dp)) {
                 Text("NOVA SYSTEM UPDATE", color = NovaBlue, fontSize = 17.sp, fontWeight = FontWeight.Bold)
                 Spacer(Modifier.height(8.dp))
-                Text("Versão instalada: 1.0.0 • Build 1", color = NovaInk, fontSize = 13.sp)
+                Text("Versão instalada: 1.0.2 • Build 003", color = NovaInk, fontSize = 13.sp)
                 Text("Canal de actualização: $channel", color = Color.Gray, fontSize = 12.sp)
                 Spacer(Modifier.height(12.dp))
                 Text("Consulta manual do manifesto oficial NOVA através de HTTPS. A instalação do pacote será disponibilizada após assinatura e configuração do canal de distribuição.", color = Color(0xFF53657D), fontSize = 12.sp)
