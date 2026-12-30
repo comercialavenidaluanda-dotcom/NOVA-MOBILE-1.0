@@ -11,7 +11,7 @@ NOVA MOBILE OS is an Android-based mobile experience, beginning with the NOVA La
 
 ## Build 003 — NOVA Experience
 - Personalização local da cor de destaque e paletas do fundo do launcher.
-- Preferências guardadas no dispositivo para idioma (Português, English e Français) e visibilidade dos widgets de relógio/data e atalhos rápidos. A tradução integral dos ecrãs continua em desenvolvimento.
+- Preferências guardadas no dispositivo para 20 idiomas: Português, English, Français, Español, Deutsch, Italiano, Nederlands, Русский, 中文, 日本語, 한국어, العربية, हिन्दी, Kiswahili, Türkçe, Bahasa Indonesia, বাংলা, اردو, Українська e Polski. A tradução integral dos ecrãs continua em desenvolvimento.
 - NOVA AI com pesquisa e abertura de aplicações instaladas e atalhos para Wi-Fi/Bluetooth; não depende de serviços externos e ainda não executa respostas generativas.
 - Preferências de personalização aplicadas ao ecrã inicial sem recolha de dados pessoais.
 - Versão Android actualizada para 1.0.2 (versionCode 3).
