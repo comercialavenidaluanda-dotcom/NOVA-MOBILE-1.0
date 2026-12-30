@@ -132,13 +132,14 @@ internal fun NovaUserGuideScreen(onBack: () -> Unit) {
         }
         Spacer(Modifier.height(12.dp))
         GuideCard("1. Ecrã inicial", "Toca no ícone de uma aplicação para a abrir. Usa a pesquisa para encontrar aplicações e a estrela para adicionar ou remover favoritos.")
-        GuideCard("2. Atalhos rápidos", "Os atalhos Wi-Fi, Bluetooth e Internet abrem as definições nativas do Android. O NOVA não altera estas ligações sem a tua confirmação.")
-        GuideCard("3. Personalização", "Abre Personalizar para escolher a cor, o fundo, o idioma preferido e mostrar ou ocultar o relógio e os atalhos.")
-        GuideCard("4. NOVA AI", "Pesquisa aplicações instaladas e disponibiliza atalhos para Wi-Fi e Bluetooth. Nesta versão, funciona localmente e ainda não é um assistente generativo.")
-        GuideCard("5. NOVA LIFE e SOS", "Configura um contacto de confiança, prepara uma mensagem SOS, consulta o clima e regista o teu bem-estar. Revê sempre a mensagem antes de a enviar.")
-        GuideCard("6. Saúde e smartwatch", "A ligação ao Health Connect e ao Wear OS é opcional. Autoriza apenas os dados e alertas que pretendes utilizar.")
-        GuideCard("7. Actualizações", "Em Definições, consulta o manifesto de versões. A verificação informa sobre versões publicadas; a instalação automática ainda não está disponível.")
-        GuideCard("8. Privacidade", "As preferências e os registos locais descritos nas funções permanecem no dispositivo. Não partilhes dados sensíveis e revê as permissões nas definições Android.")
+        GuideCard("2. Internet e 5G", "O NOVA utiliza Wi-Fi, Ethernet e redes móveis disponibilizadas pelo Android, incluindo 2G, 3G, 4G e 5G quando o equipamento, o SIM/eSIM, o tarifário e a cobertura forem compatíveis. Abre Internet / 5G no ecrã inicial para consultar o estado da ligação e aceder às definições.")
+        GuideCard("3. Atalhos rápidos", "Os atalhos Wi-Fi, Bluetooth e Internet abrem as definições nativas do Android. O NOVA não altera estas ligações sem a tua confirmação.")
+        GuideCard("4. Personalização", "Abre Personalizar para escolher a cor, o fundo, o idioma preferido e mostrar ou ocultar o relógio e os atalhos.")
+        GuideCard("5. NOVA AI", "Pesquisa aplicações instaladas e disponibiliza atalhos para Wi-Fi e Bluetooth. Nesta versão, funciona localmente e ainda não é um assistente generativo.")
+        GuideCard("6. NOVA LIFE e SOS", "Configura um contacto de confiança, prepara uma mensagem SOS, consulta o clima e regista o teu bem-estar. Revê sempre a mensagem antes de a enviar.")
+        GuideCard("7. Saúde e smartwatch", "A ligação ao Health Connect e ao Wear OS é opcional. Autoriza apenas os dados e alertas que pretendes utilizar.")
+        GuideCard("8. Actualizações", "Em Definições, consulta o manifesto de versões. A verificação informa sobre versões publicadas; a instalação automática ainda não está disponível.")
+        GuideCard("9. Privacidade", "As preferências e os registos locais descritos nas funções permanecem no dispositivo. Não partilhes dados sensíveis e revê as permissões nas definições Android.")
         Spacer(Modifier.height(16.dp))
         Button(onClick = onBack, modifier = Modifier.fillMaxWidth()) { Text("Voltar ao ecrã inicial") }
     }
