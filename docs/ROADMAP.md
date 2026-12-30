@@ -74,3 +74,18 @@
 
 ## Future platform work
 A complete operating system or custom Android firmware is a separate phase requiring platform source, device-specific builds, signing, hardware validation and security review. NOVA Launcher remains an Android application running on Android.
+
+
+## NOVA LIFE — estado de implementação (30-12-2026)
+
+- [x] Painel NOVA LIFE integrado no launcher Android.
+- [x] Contacto SOS local e preparação de SMS com confirmação do utilizador.
+- [x] Atalhos nativos de segurança e privacidade.
+- [x] Registo de bem-estar local.
+- [x] Health Connect: leitura opcional de passos com permissão granular.
+- [x] NOVA Climate: geocodificação e previsão Open-Meteo.
+- [x] Módulo NOVA LIFE Watch para Wear OS, Data Layer, SOS/check-in e notificação no telefone com consentimento.
+- [ ] Compilação verde e testes funcionais em telefone e relógio reais.
+- [ ] Alertas climáticos oficiais, detecção de queda e automações de emergência: fora desta versão; exigem validação técnica, legal e operacional.
+
+Detalhes e limitações: [NOVA LIFE Implementation 1.0](NOVA-LIFE-IMPLEMENTATION-1.0.md).
