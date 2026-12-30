@@ -22,6 +22,16 @@
 - [ ] Weather and calendar widget integrations
 - [ ] Performance and battery optimisation
 
+## NOVA SYSTEM UPDATE
+- [x] Update architecture and settings specification
+- [ ] Settings screen with installed version and build number
+- [ ] Persistent automatic-check, network and channel preferences
+- [ ] Secure HTTPS release-manifest client
+- [ ] Android Google Play in-app update integration
+- [ ] Enterprise managed Google Play deployment
+- [ ] iOS App Store update information and store hand-off
+- [ ] Signed release pipeline, staged rollout and recovery testing
+
 ## NOVA DEVICE CONTROL — Financing and fleet management
 - [x] Architecture and platform capability boundaries documented
 - [ ] Creditor/store roles and tenant isolation
