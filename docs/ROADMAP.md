@@ -23,6 +23,18 @@
 - [ ] User-selectable Portuguese, English and French
 - [ ] Physical-device testing and accessibility review
 
+## NOVA LIFE — Safety, Wellbeing, SOS, Climate and Wearables
+- [x] Product architecture and privacy/safety boundaries documented
+- [ ] NOVA Safety profile and trusted emergency contacts
+- [ ] User-controlled safety check-in timer and escalation
+- [ ] NOVA SOS preparation, confirmation and delivery-status workflow
+- [ ] NOVA Wellbeing check-ins, hydration, movement and rest reminders
+- [ ] NOVA Climate forecast interface, manual city selection and cache
+- [ ] Wearable compatibility and connection-status screen
+- [ ] Wear OS companion app, tiles and supported notifications
+- [ ] Health Connect integration with explicit user authorisation
+- [ ] Apple Watch companion assessment for separate iOS app
+
 ## NOVA differentiators — product capability track
 - [ ] NOVA Smart Spaces with independent favourite sets
 - [ ] NOVA Adaptive Home with responsive grid, icon size and wallpaper picker
