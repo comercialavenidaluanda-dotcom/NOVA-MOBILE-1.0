@@ -299,7 +299,7 @@ private fun NovaSystemSettings(
                 Text("Versão instalada: 1.0.0 • Build 1", color = NovaInk, fontSize = 13.sp)
                 Text("Canal de actualização: $channel", color = Color.Gray, fontSize = 12.sp)
                 Spacer(Modifier.height(12.dp))
-                Text("O serviço de consulta de versões e distribuição de actualizações será ligado numa próxima etapa. Esta área já guarda as tuas preferências neste dispositivo.", color = Color(0xFF53657D), fontSize = 12.sp)
+                Text("Consulta manual do manifesto oficial NOVA através de HTTPS. A instalação do pacote será disponibilizada após assinatura e configuração do canal de distribuição.", color = Color(0xFF53657D), fontSize = 12.sp)
                 Spacer(Modifier.height(12.dp))
                 OutlinedButton(onClick = { showInfo = !showInfo }, modifier = Modifier.fillMaxWidth()) {
                     Text(if (showInfo) "Ocultar informação" else "Como funcionam as actualizações")
