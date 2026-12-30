@@ -139,6 +139,7 @@ private fun NovaHome(
     var showSettings by remember { mutableStateOf(false) }
     var showLife by remember { mutableStateOf(false) }
     var showPersonalization by remember { mutableStateOf(false) }
+    val context = LocalContext.current
     var showAssistant by remember { mutableStateOf(false) }
     val experiencePrefs = remember { context.getSharedPreferences("nova_experience", 0) }
     var selectedAccent by remember { mutableStateOf(experiencePrefs.getString("accent", "#1769E0") ?: "#1769E0") }
@@ -146,7 +147,6 @@ private fun NovaHome(
     var showClockWidget by remember { mutableStateOf(experiencePrefs.getBoolean("widget_clock", true)) }
     var showShortcutWidget by remember { mutableStateOf(experiencePrefs.getBoolean("widget_shortcuts", true)) }
     var now by remember { mutableStateOf(LocalDateTime.now()) }
-    val context = LocalContext.current
     LaunchedEffect(Unit) {
         while (true) {
             now = LocalDateTime.now()
