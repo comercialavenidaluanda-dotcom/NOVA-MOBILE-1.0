@@ -42,14 +42,35 @@ internal fun NovaPersonalizationScreen(
     val accents = listOf("#1769E0", "#0F766E", "#6D4AFF", "#D97706", "#C2415C")
     val wallpapers = listOf("blue", "midnight", "ocean", "light")
     val wallpaperLabels = mapOf("blue" to "Azul NOVA", "midnight" to "Noite", "ocean" to "Oceano", "light" to "Claro")
-    val languages = listOf("pt" to "Português", "en" to "English", "fr" to "Français")
+    val languages = listOf(
+        "pt" to "Português",
+        "en" to "English",
+        "fr" to "Français",
+        "es" to "Español",
+        "de" to "Deutsch",
+        "it" to "Italiano",
+        "nl" to "Nederlands",
+        "ru" to "Русский",
+        "zh" to "中文",
+        "ja" to "日本語",
+        "ko" to "한국어",
+        "ar" to "العربية",
+        "hi" to "हिन्दी",
+        "sw" to "Kiswahili",
+        "tr" to "Türkçe",
+        "id" to "Bahasa Indonesia",
+        "bn" to "বাংলা",
+        "ur" to "اردو",
+        "uk" to "Українська",
+        "pl" to "Polski"
+    )
 
     Column(Modifier.fillMaxSize().background(ExperienceSurface).padding(18.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             IconButton(onClick = onBack) { Icon(Icons.Default.ArrowBack, contentDescription = "Voltar", tint = ExperienceInk) }
             Column {
                 Text("NOVA PERSONALIZE", color = ExperienceInk, fontSize = 19.sp, fontWeight = FontWeight.Bold)
-                Text("Ajusta a aparência e os widgets do launcher", color = Color.Gray, fontSize = 11.sp)
+                Text("20 idiomas disponíveis nas preferências; tradução integral em implementação", color = Color.Gray, fontSize = 11.sp)
             }
         }
         Spacer(Modifier.height(12.dp))
@@ -111,7 +132,7 @@ internal fun NovaPersonalizationScreen(
             item {
                 Card(shape = RoundedCornerShape(20.dp), colors = CardDefaults.cardColors(containerColor = Color.White)) {
                     Column(Modifier.padding(16.dp)) {
-                        Text("Idioma preferido", color = ExperienceInk, fontWeight = FontWeight.Bold)
+                        Text("Idioma preferido · 20 opções", color = ExperienceInk, fontWeight = FontWeight.Bold)
                         languages.forEach { (code, label) ->
                             Row(Modifier.fillMaxWidth().clickable {
                                 language = code
@@ -124,7 +145,7 @@ internal fun NovaPersonalizationScreen(
                                 Text(label, color = ExperienceInk)
                             }
                         }
-                        Text("A preferência fica guardada; a localização integral de todos os ecrãs será activada numa etapa própria.", color = Color.Gray, fontSize = 11.sp)
+                        Text("A escolha fica guardada neste dispositivo. A tradução integral de todos os ecrãs será concluída numa etapa própria.", color = Color.Gray, fontSize = 11.sp)
                     }
                 }
             }
