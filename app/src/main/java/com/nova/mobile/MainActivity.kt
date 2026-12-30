@@ -300,6 +300,33 @@ private fun NovaSystemSettings(
                 Text("Canal de actualização: $channel", color = Color.Gray, fontSize = 12.sp)
                 Spacer(Modifier.height(12.dp))
                 Text("Consulta manual do manifesto oficial NOVA através de HTTPS. A instalação do pacote será disponibilizada após assinatura e configuração do canal de distribuição.", color = Color(0xFF53657D), fontSize = 12.sp)
+                Spacer(Modifier.height(10.dp))
+                if (remoteVersion.isNotBlank()) Text("Versão publicada: $remoteVersion", color = NovaBlue, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                Text(checkMessage, color = Color(0xFF53657D), fontSize = 12.sp)
+                Spacer(Modifier.height(8.dp))
+                Button(
+                    onClick = {
+                        scope.launch {
+                            checking = true
+                            checkMessage = "A consultar o servidor NOVA…"
+                            remoteVersion = ""
+                            try {
+                                val result = onCheck()
+                                remoteVersion = result.version
+                                checkMessage = if (result.versionCode > 1) "Existe uma versão mais recente. A distribuição do pacote será activada após a configuração da assinatura." else "O NOVA Launcher está actualizado."
+                            } catch (error: Exception) {
+                                checkMessage = "Não foi possível consultar o servidor. Verifica a ligação à Internet e tenta novamente."
+                            } finally {
+                                checking = false
+                            }
+                        }
+                    },
+                    enabled = !checking,
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    if (checking) CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp, color = Color.White)
+                    else Text("Procurar actualizações")
+                }
                 Spacer(Modifier.height(12.dp))
                 OutlinedButton(onClick = { showInfo = !showInfo }, modifier = Modifier.fillMaxWidth()) {
                     Text(if (showInfo) "Ocultar informação" else "Como funcionam as actualizações")
@@ -317,7 +344,7 @@ private fun NovaSystemSettings(
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f).padding(vertical = 10.dp)) {
                         Text("Procurar actualizações automaticamente", color = NovaInk, fontSize = 13.sp)
-                        Text("Consultar quando o serviço estiver disponível", color = Color.Gray, fontSize = 11.sp)
+                        Text("A verificação automática será activada numa próxima versão", color = Color.Gray, fontSize = 11.sp)
                     }
                     Switch(checked = autoUpdate, onCheckedChange = { onChange(it, wifiOnly, channel) })
                 }
