@@ -9,12 +9,18 @@ NOVA MOBILE OS is an Android-based mobile experience, beginning with the NOVA La
 - Launcher role support (Home / default launcher).
 - Automated Android APK build using GitHub Actions.
 
-## Build 003 — NOVA Experience
+## Build 003 — NOVA Experience (base técnica)
 - Personalização local da cor de destaque e paletas do fundo do launcher.
 - Preferências guardadas no dispositivo para 20 idiomas: Português, English, Français, Español, Deutsch, Italiano, Nederlands, Русский, 中文, 日本語, 한국어, العربية, हिन्दी, Kiswahili, Türkçe, Bahasa Indonesia, বাংলা, اردو, Українська e Polski. A tradução integral dos ecrãs continua em desenvolvimento.
 - NOVA AI com pesquisa e abertura de aplicações instaladas e atalhos para Wi-Fi/Bluetooth; não depende de serviços externos e ainda não executa respostas generativas.
 - Preferências de personalização aplicadas ao ecrã inicial sem recolha de dados pessoais.
-- Versão Android actualizada para 1.0.2 (versionCode 3).
+- Versão Android actualizada para 1.0.3 (versionCode 4).
+
+## Build 004 — consolidação de versão e idiomas
+- Selector e persistência local de 20 preferências de idioma.
+- Identificação visual e lógica de actualização alinhadas com 1.0.3 / versionCode 4.
+- A tradução integral dos ecrãs e a aplicação imediata do idioma continuam pendentes; a lista de 20 idiomas não significa ainda localização completa.
+- Não foi declarado APK validado: a compilação e os testes Android continuam por executar/confirmar.
 
 ## Technology
 Kotlin · Jetpack Compose · Android SDK · Gradle · GitHub Actions
