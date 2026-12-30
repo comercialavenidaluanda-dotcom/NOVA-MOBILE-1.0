@@ -16,3 +16,13 @@ Kotlin · Jetpack Compose · Android SDK · Gradle · GitHub Actions
 Open the project in Android Studio and run the `app` configuration, or start **Android APK Build** in GitHub Actions.
 
 > NOVA Launcher is an application that runs on Android. It is not yet a replacement Android operating system or firmware.
+
+
+## NOVA LIFE — planned connected experience
+- NOVA Safety and user-controlled check-ins.
+- NOVA SOS preparation and emergency-contact workflows.
+- NOVA Wellbeing reminders and optional authorised health summaries.
+- NOVA Climate forecasts and severe-weather information from identified providers.
+- Compatible smartwatch integration, starting with Wear OS; other ecosystems require their own supported companion integrations.
+
+See [Safety, Wellbeing, SOS, Climate and Wearables architecture](docs/SAFETY-WELLBEING-SOS-CLIMATE-WEARABLES.md). These capabilities are planned and are not yet represented as fully implemented.
