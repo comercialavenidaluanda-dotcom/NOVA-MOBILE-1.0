@@ -28,7 +28,9 @@ private val ExperienceSurface = Color(0xFFF3F7FD)
 @Composable
 internal fun NovaPersonalizationScreen(
     onBack: () -> Unit,
-    onAccentChange: (String) -> Unit
+    onAccentChange: (String) -> Unit,
+    onWallpaperChange: (String) -> Unit,
+    onWidgetsChange: (Boolean, Boolean) -> Unit
 ) {
     val context = LocalContext.current
     val prefs = remember { context.getSharedPreferences("nova_experience", 0) }
@@ -90,6 +92,7 @@ internal fun NovaPersonalizationScreen(
                                 Modifier.fillMaxWidth().clickable {
                                     wallpaper = value
                                     prefs.edit().putString("wallpaper", value).apply()
+                                    onWallpaperChange(value)
                                 }.padding(vertical = 7.dp),
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
@@ -133,6 +136,7 @@ internal fun NovaPersonalizationScreen(
                             Switch(checked = showClock, onCheckedChange = {
                                 showClock = it
                                 prefs.edit().putBoolean("widget_clock", it).apply()
+                                onWidgetsChange(it, showShortcuts)
                             })
                         }
                         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
@@ -140,6 +144,7 @@ internal fun NovaPersonalizationScreen(
                             Switch(checked = showShortcuts, onCheckedChange = {
                                 showShortcuts = it
                                 prefs.edit().putBoolean("widget_shortcuts", it).apply()
+                                onWidgetsChange(showClock, it)
                             })
                         }
                     }
@@ -188,7 +193,7 @@ internal fun NovaAssistantScreen(onBack: () -> Unit, apps: List<LaunchableApp>) 
                 matches.forEach { app ->
                     TextButton(
                         onClick = {
-                            context.packageManager.getLaunchIntentForPackage(app.packageName)?.let(context::startActivity)
+                            context.packageManager.getLaunchIntentForPackage(app.packageName)?.let { intent -> context.startActivity(intent) }
                         },
                         modifier = Modifier.fillMaxWidth()
                     ) { Text("Abrir ${app.label}") }
