@@ -26,7 +26,8 @@ Data: 30-12-2026
 - Sem alertas meteorológicos oficiais; o utilizador deve consultar as autoridades locais em situações de risco.
 
 ### NOVA WEARABLE — Wear OS
-- Novo módulo Android independente em `:wear`.
+- Novo módulo Android independente em `:wear`, com o mesmo package name da aplicação móvel para cumprir a segurança da Data Layer.
+- O módulo é declarado como não autónomo e requer a aplicação NOVA MOBILE no telefone. A distribuição final deverá manter a mesma chave de assinatura nos dois dispositivos.
 - Estado de ligação com telefone emparelhado.
 - Acção SOS no relógio: envia um evento pelo Wear OS Data Layer e abre o marcador nativo disponível.
 - Acção “Estou bem”: envia um check-in ao telefone.
