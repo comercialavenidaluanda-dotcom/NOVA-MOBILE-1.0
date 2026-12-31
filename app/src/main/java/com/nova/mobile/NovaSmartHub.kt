@@ -33,6 +33,7 @@ internal fun NovaSmartHubScreen(onBack: () -> Unit) {
     val context = LocalContext.current
     var selected by remember { mutableStateOf<NovaSmartFeature?>(null) }
     var showFinance by remember { mutableStateOf(false) }
+    var showFamily by remember { mutableStateOf(false) }
     val features = remember {
         listOf(
             NovaSmartFeature("Videovigilância e câmaras", "NOVA HOME", "Associar câmaras IP/NVR compatíveis, consultar eventos e gerir alertas.", "Requer câmara/hub e integração do fabricante"),
@@ -71,6 +72,10 @@ internal fun NovaSmartHubScreen(onBack: () -> Unit) {
         NovaFinanceScreen(onBack = { showFinance = false; selected = null })
         return
     }
+    if (showFamily) {
+        NovaFamilyScreen(onBack = { showFamily = false; selected = null })
+        return
+    }
 
     Column(Modifier.fillMaxSize().background(Color(0xFFF3F7FD)).padding(16.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -91,7 +96,7 @@ internal fun NovaSmartHubScreen(onBack: () -> Unit) {
                     }
                     items(entries) { feature ->
                         Card(
-                            modifier = Modifier.fillMaxWidth().clickable { if (feature.title == "Finanças pessoais") showFinance = true else selected = feature },
+                            modifier = Modifier.fillMaxWidth().clickable { if (feature.title == "Finanças pessoais") showFinance = true else if (feature.title == "Minha Família e GPS") showFamily = true else selected = feature },
                             shape = RoundedCornerShape(17.dp),
                             colors = CardDefaults.cardColors(containerColor = Color.White)
                         ) {
