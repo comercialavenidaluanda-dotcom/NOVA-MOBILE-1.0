@@ -43,9 +43,14 @@ Open the project in Android Studio and run the `app` configuration, or start **A
 
 > NOVA Launcher is an application that runs on Android. It is not yet a replacement Android operating system or firmware.
 
-
 See [Safety, Wellbeing, SOS, Climate and Wearables architecture](docs/SAFETY-WELLBEING-SOS-CLIMATE-WEARABLES.md).
 
 ## NOVA LIFE — Android 1.0
 
 NOVA LIFE já tem uma primeira implementação Android com SOS assistido, contacto de confiança guardado localmente, atalhos de segurança/privacidade, registo de bem-estar, leitura opcional de passos via Health Connect, previsão meteorológica Open-Meteo e módulo companheiro Wear OS. Ver [documentação de implementação](docs/NOVA-LIFE-IMPLEMENTATION-1.0.md). A validação de compilação e testes em dispositivos reais continua obrigatória.
+
+## NOVA SMART ECOSYSTEM 1.0 — especificação de expansão
+
+Foi adicionada a arquitectura funcional para NOVA HOME, NOVA FAMILY, anti-roubo/Find My Phone, alertas residenciais, integrações Alexa/Smart TV/PC, finanças pessoais e Afrimoney, definições avançadas, Afri IA Endpoint Protection e ferramentas SIM Card. Ver [NOVA SMART ECOSYSTEM 1.0](docs/NOVA-SMART-ECOSYSTEM-1.0.md).
+
+A especificação distingue funcionalidades que podem ser implementadas no Android das que dependem de APIs oficiais, sensores, fabricantes, operadoras ou parceiros. Não declara essas integrações como já activas nem substitui os testes de compilação e validação física.
