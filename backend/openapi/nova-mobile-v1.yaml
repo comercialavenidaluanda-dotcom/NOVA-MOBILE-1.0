@@ -1,0 +1,72 @@
+openapi: 3.1.0
+info:
+  title: NOVA MOBILE Cloud API
+  version: 1.0.0
+  description: Versioned API contract baseline. Endpoints are specifications, not yet deployed services.
+servers:
+  - url: https://api.nova-mobile.example/api/v1
+    description: Placeholder; replace after cloud project and domain provisioning.
+security:
+  - bearerAuth: []
+paths:
+  /health:
+    get:
+      security: []
+      summary: Service readiness
+      responses:
+        '200':
+          description: Service is healthy
+  /me:
+    get:
+      summary: Current authenticated profile and authorised scopes
+      responses:
+        '200':
+          description: Profile and memberships
+        '401':
+          description: Authentication required
+  /organisations:
+    get:
+      summary: List organisations visible to the current user
+      responses:
+        '200':
+          description: Scoped organisation list
+  /devices:
+    get:
+      summary: List devices visible to the current user
+      responses:
+        '200':
+          description: Scoped device list
+    post:
+      summary: Enrol a device after authenticated ownership or organisation approval
+      responses:
+        '201':
+          description: Device enrolment created
+        '403':
+          description: Scope or permission denied
+  /ceo/overview:
+    get:
+      summary: Global or assigned regional aggregate dashboard
+      description: Personal, family, health and precise location data are excluded from default executive aggregates.
+      responses:
+        '200':
+          description: Scoped aggregate indicators
+        '403':
+          description: CEO or regional administrator scope required
+  /family/groups:
+    get:
+      summary: List family groups for the authenticated user
+      responses:
+        '200':
+          description: Family groups
+  /security/events:
+    get:
+      summary: List security events visible to the authenticated user
+      responses:
+        '200':
+          description: Security events
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
