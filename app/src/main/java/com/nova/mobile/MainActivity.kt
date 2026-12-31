@@ -144,6 +144,7 @@ private fun NovaHome(
     var showAssistant by remember { mutableStateOf(false) }
     var showGuide by remember { mutableStateOf(false) }
     var showNetwork by remember { mutableStateOf(false) }
+    var showSmart by remember { mutableStateOf(false) }
     var showFirstSetup by remember { mutableStateOf(!experiencePrefs.getBoolean("first_setup_completed", false)) }
     var selectedAccent by remember { mutableStateOf(experiencePrefs.getString("accent", "#1769E0") ?: "#1769E0") }
     var wallpaperPreset by remember { mutableStateOf(experiencePrefs.getString("wallpaper", "blue") ?: "blue") }
@@ -182,6 +183,11 @@ private fun NovaHome(
 
     if (showNetwork) {
         NovaNetworkScreen(onBack = { showNetwork = false })
+        return
+    }
+
+    if (showSmart) {
+        NovaSmartHubScreen(onBack = { showSmart = false })
         return
     }
 
@@ -307,6 +313,10 @@ private fun NovaHome(
                 AssistChip(
                     onClick = { showNetwork = true },
                     label = { Text("Internet / 5G") }
+                )
+                AssistChip(
+                    onClick = { showSmart = true },
+                    label = { Text("NOVA SMART") }
                 )
             }
             }
