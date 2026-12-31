@@ -55,6 +55,8 @@ A arquitectura de segurança e família inclui controlo parental, perfis familia
 
 **Estado de implementação:** as duas arquitecturas estão versionadas no repositório. A implementação de serviços cloud, base de dados dedicada, consola CEO e sincronização familiar ainda exige escolha e provisionamento de um projecto cloud NOVA MOBILE próprio; não reutilizar credenciais nem a base de dados NOVA HOSPITAL ERP.
 
+A fundação técnica foi acrescentada ao repositório: [modelo SQL inicial](backend/supabase/bootstrap/001_core_foundation.sql) e [contrato OpenAPI v1](backend/openapi/nova-mobile-v1.yaml). O SQL é um bootstrap de referência, ainda não aplicado a qualquer base de dados. A API usa um domínio provisório até existir provisionamento cloud e domínio oficial. Antes de executar o SQL, será feita revisão e validação de isolamento/RLS num projecto NOVA MOBILE dedicado.
+
 ## NOVA LIFE — Android 1.0
 
 NOVA LIFE já tem uma primeira implementação Android com SOS assistido, contacto de confiança guardado localmente, atalhos de segurança/privacidade, registo de bem-estar, leitura opcional de passos via Health Connect, previsão meteorológica Open-Meteo e módulo companheiro Wear OS. Ver [documentação de implementação](docs/NOVA-LIFE-IMPLEMENTATION-1.0.md). A validação de compilação e testes em dispositivos reais continua obrigatória.
