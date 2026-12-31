@@ -176,65 +176,154 @@ internal fun NovaPersonalizationScreen(
     }
 }
 
+private data class NovaAssistantMessage(val text: String, val fromUser: Boolean)
+
 @Composable
 internal fun NovaAssistantScreen(onBack: () -> Unit, apps: List<LaunchableApp>) {
     val context = LocalContext.current
     var query by remember { mutableStateOf("") }
+    val messages = remember {
+        mutableStateListOf(
+            NovaAssistantMessage("Olá! Sou a NOVA IA. Posso ajudar a encontrar aplicações, abrir definições e executar algumas tarefas locais. O que precisas?", false)
+        )
+    }
     val matches = remember(query, apps) {
         if (query.isBlank()) emptyList() else apps.filter {
             it.label.contains(query.trim(), ignoreCase = true)
-        }.take(8)
+        }.take(6)
     }
-    Column(Modifier.fillMaxSize().background(ExperienceSurface).padding(18.dp)) {
+
+    fun respond(raw: String) {
+        val text = raw.trim()
+        if (text.isEmpty()) return
+        messages.add(NovaAssistantMessage(text, true))
+        query = ""
+        val command = text.lowercase()
+        val app = apps.firstOrNull {
+            command.startsWith("abrir ") && it.label.contains(command.removePrefix("abrir ").trim(), true)
+        }
+        val reply = when {
+            app != null -> {
+                val launch = context.packageManager.getLaunchIntentForPackage(app.packageName)
+                if (launch != null) {
+                    context.startActivity(launch)
+                    "A abrir ${app.label}."
+                } else "Não consegui abrir ${app.label} neste dispositivo."
+            }
+            command.contains("wi-fi") || command.contains("wifi") -> {
+                context.startActivity(Intent(Settings.ACTION_WIFI_SETTINGS))
+                "Abri as definições de Wi-Fi."
+            }
+            command.contains("bluetooth") -> {
+                context.startActivity(Intent(Settings.ACTION_BLUETOOTH_SETTINGS))
+                "Abri as definições de Bluetooth."
+            }
+            command.contains("internet") || command.contains("rede móvel") || command.contains("dados móveis") || command.contains("5g") -> {
+                context.startActivity(Intent(Settings.ACTION_WIRELESS_SETTINGS))
+                "Abri as definições de ligação. A disponibilidade de 4G ou 5G depende do equipamento, cartão SIM, operadora e cobertura."
+            }
+            command.contains("bateria") -> {
+                context.startActivity(Intent(Settings.ACTION_BATTERY_SAVER_SETTINGS))
+                "Abri as definições de poupança de bateria."
+            }
+            command.contains("ajuda") || command.contains("o que sabes") || command.contains("o que podes fazer") ->
+                "Nesta versão consigo procurar aplicações e abrir algumas definições do dispositivo. As respostas generativas, voz e ligação a um modelo de IA ainda não estão activadas."
+            command.contains("idioma") || command.contains("língua") ->
+                "A experiência NOVA está preparada para 20 idiomas. A tradução inteligente e o suporte avançado a línguas nacionais serão desenvolvidos em etapas próprias."
+            command.contains("hora") || command.contains("data") ->
+                "A data e a hora apresentadas pelo NOVA seguem as definições do teu dispositivo."
+            else -> "Ainda não tenho um motor generativo ligado para responder a essa pergunta. Posso, nesta versão, ajudar com aplicações e definições locais. Experimenta «abrir Câmara», «Wi-Fi» ou «Bluetooth»."
+        }
+        messages.add(NovaAssistantMessage(reply, false))
+    }
+
+    Column(Modifier.fillMaxSize().background(ExperienceSurface).padding(16.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            IconButton(onClick = onBack) { Icon(Icons.Default.ArrowBack, contentDescription = "Voltar", tint = ExperienceInk) }
-            Column {
-                Text("NOVA AI", color = ExperienceInk, fontSize = 20.sp, fontWeight = FontWeight.Bold)
-                Text("Assistente local do dispositivo", color = Color.Gray, fontSize = 11.sp)
+            IconButton(onClick = onBack) {
+                Icon(Icons.Default.ArrowBack, contentDescription = "Voltar", tint = ExperienceInk)
+            }
+            Column(Modifier.weight(1f)) {
+                Text("NOVA IA", color = ExperienceInk, fontSize = 21.sp, fontWeight = FontWeight.Bold)
+                Text("Assistente NOVA • modo local", color = Color.Gray, fontSize = 11.sp)
+            }
+            Icon(Icons.Default.SmartToy, contentDescription = "NOVA IA", tint = Color(0xFF1769E0), modifier = Modifier.size(28.dp))
+        }
+        Spacer(Modifier.height(10.dp))
+        Card(
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(18.dp),
+            colors = CardDefaults.cardColors(containerColor = Color(0xFFE7F0FF))
+        ) {
+            Column(Modifier.padding(12.dp)) {
+                Text("Assistente em evolução", color = ExperienceInk, fontWeight = FontWeight.SemiBold)
+                Text("As acções disponíveis são executadas no próprio telefone. Não é necessário enviar conversas para um servidor nesta versão.", color = Color(0xFF425675), fontSize = 11.sp)
             }
         }
-        Spacer(Modifier.height(18.dp))
-        Card(shape = RoundedCornerShape(22.dp), colors = CardDefaults.cardColors(containerColor = Color.White)) {
-            Column(Modifier.padding(16.dp)) {
-                Icon(Icons.Default.SmartToy, contentDescription = null, tint = Color(0xFF1769E0), modifier = Modifier.size(30.dp))
-                Spacer(Modifier.height(8.dp))
-                Text("Como posso ajudar?", color = ExperienceInk, fontSize = 18.sp, fontWeight = FontWeight.Bold)
-                Text("Procura aplicações instaladas ou abre rapidamente as definições do telefone.", color = Color.Gray, fontSize = 12.sp)
-                Spacer(Modifier.height(12.dp))
-                OutlinedTextField(
-                    value = query,
-                    onValueChange = { query = it },
+        Spacer(Modifier.height(10.dp))
+        LazyColumn(
+            modifier = Modifier.weight(1f).fillMaxWidth(),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+            contentPadding = PaddingValues(vertical = 6.dp)
+        ) {
+            items(messages) { message ->
+                Row(
                     modifier = Modifier.fillMaxWidth(),
-                    singleLine = true,
-                    label = { Text("Escreve o nome de uma aplicação") }
-                )
-                Spacer(Modifier.height(8.dp))
-                if (matches.isEmpty() && query.isNotBlank()) {
-                    Text("Não encontrei uma aplicação com esse nome.", color = Color.Gray, fontSize = 12.sp)
-                }
-                matches.forEach { app ->
-                    TextButton(
-                        onClick = {
-                            context.packageManager.getLaunchIntentForPackage(app.packageName)?.let { intent -> context.startActivity(intent) }
-                        },
-                        modifier = Modifier.fillMaxWidth()
-                    ) { Text("Abrir ${app.label}") }
+                    horizontalArrangement = if (message.fromUser) Arrangement.End else Arrangement.Start
+                ) {
+                    Surface(
+                        shape = RoundedCornerShape(16.dp),
+                        color = if (message.fromUser) Color(0xFF1769E0) else Color.White,
+                        modifier = Modifier.widthIn(max = 310.dp)
+                    ) {
+                        Text(
+                            message.text,
+                            modifier = Modifier.padding(horizontal = 13.dp, vertical = 10.dp),
+                            color = if (message.fromUser) Color.White else ExperienceInk,
+                            fontSize = 13.sp
+                        )
+                    }
                 }
             }
         }
-        Spacer(Modifier.height(12.dp))
-        Card(shape = RoundedCornerShape(20.dp), colors = CardDefaults.cardColors(containerColor = Color.White)) {
-            Column(Modifier.padding(14.dp)) {
-                Text("Acções rápidas", color = ExperienceInk, fontWeight = FontWeight.Bold)
-                OutlinedButton(onClick = {
-                    try { context.startActivity(Intent(Settings.ACTION_WIFI_SETTINGS)) } catch (_: Exception) { }
-                }, modifier = Modifier.fillMaxWidth()) { Text("Abrir definições de Wi-Fi") }
-                OutlinedButton(onClick = {
-                    try { context.startActivity(Intent(Settings.ACTION_BLUETOOTH_SETTINGS)) } catch (_: Exception) { }
-                }, modifier = Modifier.fillMaxWidth()) { Text("Abrir definições de Bluetooth") }
+        if (matches.isNotEmpty()) {
+            Text("Aplicações encontradas", color = ExperienceInk, fontWeight = FontWeight.SemiBold, fontSize = 12.sp)
+            matches.forEach { app ->
+                TextButton(
+                    onClick = {
+                        context.packageManager.getLaunchIntentForPackage(app.packageName)?.let { context.startActivity(it) }
+                        messages.add(NovaAssistantMessage("A abrir ${app.label}.", false))
+                        query = ""
+                    },
+                    modifier = Modifier.fillMaxWidth()
+                ) { Text("Abrir ${app.label}") }
             }
         }
-        Spacer(Modifier.weight(1f))
-        Text("Esta versão executa acções locais. Respostas generativas e serviços de IA na nuvem ainda não estão ligados.", color = Color.Gray, fontSize = 11.sp)
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(6.dp)
+        ) {
+            AssistChip(onClick = { respond("Wi-Fi") }, label = { Text("Wi-Fi") })
+            AssistChip(onClick = { respond("Bluetooth") }, label = { Text("Bluetooth") })
+            AssistChip(onClick = { respond("Internet e 5G") }, label = { Text("Rede") })
+        }
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            OutlinedTextField(
+                value = query,
+                onValueChange = { query = it },
+                modifier = Modifier.weight(1f),
+                placeholder = { Text("Escreve uma mensagem…") },
+                singleLine = true,
+                shape = RoundedCornerShape(18.dp)
+            )
+            Spacer(Modifier.width(8.dp))
+            Button(onClick = { respond(query) }, enabled = query.isNotBlank()) {
+                Text("Enviar")
+            }
+        }
+        Spacer(Modifier.height(4.dp))
+        Text(
+            "Versão inicial: comandos locais. IA generativa, voz e modo offline inteligente serão ligados após integração e testes.",
+            color = Color.Gray, fontSize = 10.sp
+        )
     }
 }
