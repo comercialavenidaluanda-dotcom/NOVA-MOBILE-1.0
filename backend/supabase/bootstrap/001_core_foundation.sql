@@ -143,6 +143,20 @@ alter table public.nova_platform_admins enable row level security;
 alter table public.nova_devices enable row level security;
 alter table public.nova_audit_events enable row level security;
 
+-- Least-privilege grants. RLS further limits which rows each user can see.
+revoke all on table
+  public.nova_countries, public.nova_regions, public.nova_organisations,
+  public.nova_branches, public.nova_profiles, public.nova_org_memberships,
+  public.nova_region_admin_assignments, public.nova_platform_admins,
+  public.nova_devices, public.nova_audit_events
+from anon, authenticated;
+
+grant select on public.nova_countries, public.nova_regions to authenticated;
+grant select on public.nova_organisations, public.nova_branches to authenticated;
+grant select, update on public.nova_profiles to authenticated;
+grant select on public.nova_org_memberships, public.nova_region_admin_assignments,
+  public.nova_platform_admins, public.nova_devices, public.nova_audit_events to authenticated;
+
 -- Signed-in users may read active geography. No anonymous access.
 create policy nova_countries_read_authenticated on public.nova_countries
 for select to authenticated using (is_active);
@@ -194,6 +208,13 @@ for select to authenticated using (
   or exists (
     select 1 from public.nova_platform_admins p
     where p.user_id = (select auth.uid()) and p.status = 'active'
+  )
+  or exists (
+    select 1 from public.nova_region_admin_assignments ra
+    join public.nova_organisations o on o.id = nova_branches.organisation_id
+    where ra.user_id = (select auth.uid()) and ra.status = 'active'
+      and ra.country_id = o.country_id
+      and (ra.role = 'country_admin' or ra.region_id = nova_branches.region_id)
   )
 );
 
