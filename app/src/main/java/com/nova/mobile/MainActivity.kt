@@ -291,7 +291,7 @@ private fun NovaHome(
                     label = { Text("Wi-Fi") }
                 )
                 AssistChip(
-                    onClick = { openSystemPanel(context, Settings.Panel.ACTION_BLUETOOTH, Settings.ACTION_BLUETOOTH_SETTINGS) },
+                    onClick = { openSystemPanel(context, "android.settings.BLUETOOTH_SETTINGS", Settings.ACTION_BLUETOOTH_SETTINGS) },
                     label = { Text("Bluetooth") }
                 )
                 AssistChip(
