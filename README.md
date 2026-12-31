@@ -45,6 +45,16 @@ Open the project in Android Studio and run the `app` configuration, or start **A
 
 See [Safety, Wellbeing, SOS, Climate and Wearables architecture](docs/SAFETY-WELLBEING-SOS-CLIMATE-WEARABLES.md).
 
+## Cloud platform and regional CEO governance
+
+A arquitectura aprovada adopta alojamento cloud, acesso global por países e administração regional do painel CEO. A visão CEO é global e agregada; administradores regionais e organizacionais ficam limitados ao seu âmbito. O desenho inclui API versionada, autenticação forte, isolamento multi-tenant, auditoria, ambientes separados e recuperação de desastres. Ver [Cloud Platform and Regional CEO Architecture 1.0](docs/CLOUD-PLATFORM-ARCHITECTURE-1.0.md).
+
+## NOVA SHIELD · NOVA FAMILY · NOVA AI
+
+A arquitectura de segurança e família inclui controlo parental, perfis familiares, convites, limites de utilização, permissões, consentimento, SOS, protecção do dispositivo, IA com minimização de dados e integrações autorizadas. As funções cloud de família e controlo parental remoto ainda dependem da implementação do backend e não devem ser confundidas com os contactos familiares actualmente guardados localmente. Ver [Security, Family and AI Architecture 1.0](docs/SECURITY-FAMILY-AI-ARCHITECTURE-1.0.md).
+
+**Estado de implementação:** as duas arquitecturas estão versionadas no repositório. A implementação de serviços cloud, base de dados dedicada, consola CEO e sincronização familiar ainda exige escolha e provisionamento de um projecto cloud NOVA MOBILE próprio; não reutilizar credenciais nem a base de dados NOVA HOSPITAL ERP.
+
 ## NOVA LIFE — Android 1.0
 
 NOVA LIFE já tem uma primeira implementação Android com SOS assistido, contacto de confiança guardado localmente, atalhos de segurança/privacidade, registo de bem-estar, leitura opcional de passos via Health Connect, previsão meteorológica Open-Meteo e módulo companheiro Wear OS. Ver [documentação de implementação](docs/NOVA-LIFE-IMPLEMENTATION-1.0.md). A validação de compilação e testes em dispositivos reais continua obrigatória.
